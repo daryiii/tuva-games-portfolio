@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tyv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181c17">
+  <title>Кажык</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/cannon.min.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="physics.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="logo.js?v=2" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button class="brand" id="home" type="button" aria-label="менюже">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <nav aria-label="Меню">
+        <button id="menu-button" class="quiet" type="button" hidden>↶&nbsp; Меню</button>
+        <button id="settings-button" class="quiet" type="button"><span aria-hidden="true">⚙︎</span>&nbsp; Таарыштырылгалар</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="main-menu" class="main-menu" aria-labelledby="menu-title">
+        <div class="intro">
+          <p class="eyebrow"><span aria-hidden="true"></span> Тыва улустуң оюну</p>
+          <h1 id="menu-title">Кажык</h1>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-copy">
+            <h2>Аът чарыштырары</h2>
+            <div class="switch" role="group" aria-label="Ойнаашкын">
+              <button type="button" id="solo" aria-pressed="true">Чаңгыс</button>
+              <button type="button" id="duo" aria-pressed="false">Ийи ойнакчы</button>
+            </div>
+            <button type="button" class="action" id="play">Оюнну эгелээр <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary" id="new-game" hidden>Чаа оюн</button>
+          </div>
+          <div class="menu-art">
+            <img src="menu-board.webp" alt="">
+          </div>
+        </div>
+        <section class="next-game" aria-labelledby="next-title">
+          <div>
+            <h2 id="next-title">Кажык адары</h2>
+          </div>
+          <span class="next-state">Дараазында ажылдап кылырда</span>
+        </section>
+        <div class="menu-links" aria-label="Оюн">
+          <button type="button" id="help">Дүрүмнер</button>
+          <button type="button" id="inspect">Кажыктын хевири</button>
+        </div>
+        <footer>
+          <a href="https://tuvancenter.ru/2022/09/29/master-klass-po-naczionalnoj-igre-kazhyk/" target="_blank" rel="noopener noreferrer">Дүрүмнерниң үндезини ↗</a>
+          <a class="web-download" href="../Tuva-games.zip" download>Интернет чокта ойнаар ↓</a>
+        </footer>
+      </section>
+
+      <section id="game-screen" class="game-screen" aria-label="Аът чарыштырары" hidden>
+        <section class="table" aria-label="Оюн">
+          <div class="table-header">
+            <div class="score" data-player="0"><i aria-hidden="true"></i><span id="player-0">Силернин аъдыңар</span><strong id="score-0">0<span> / 10</span></strong></div>
+            <p class="turn" id="turn" role="status">Силернин унер уеңер</p>
+            <div class="score rival" data-player="1"><i aria-hidden="true"></i><span id="player-1">Удурланыкчынын аъды</span><strong id="score-1">0<span> / 10</span></strong></div>
+          </div>
+          <div id="board" class="board" aria-label="Аът чарыштырары" role="img">
+            <div class="throw-guide" id="throw-guide" aria-hidden="true" hidden>
+              <span class="throw-arrow"></span>
+              <span class="throw-power"><i></i></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="playbar">
+          <div class="reading">
+            <div id="roll" class="roll" aria-label="Душкен кажыктар" hidden></div>
+            <p class="outcome" id="outcome" role="status">Душкен аът бурузу-ле бир базымны бээр.</p>
+          </div>
+          <button type="button" class="action" id="action">Кажыктарны октаар <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="logo-intro" class="full-sequence" aria-labelledby="logo-title">
+    <div class="logo-stage">
+      <canvas id="logo-pattern" aria-hidden="true"></canvas>
+      <p class="logo-caption" id="logo-title">КАЖЫК</p>
+    </div>
+  </dialog>
+  <audio id="logo-sound" preload="none" src="logo.mp3"></audio>
+  <audio id="music" src="music.mp3" preload="none" loop></audio>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <button class="close" type="submit" aria-label="Чаап каар">×</button>
+      <h2>Таарыштырылгалар</h2>
+      <div class="volume">
+        <label for="music-volume">Аялга</label><output id="music-value" for="music-volume">35%</output>
+        <input id="music-volume" type="range" min="0" max="100" step="1" value="35">
+      </div>
+      <div class="volume">
+        <label for="effects-volume">Оюннуң үннери</label><output id="effects-value" for="effects-volume">65%</output>
+        <input id="effects-volume" type="range" min="0" max="100" step="1" value="65">
+      </div>
+      <button class="action" type="submit">Белен <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="rules">
+    <form method="dialog">
+      <button class="close" type="submit" aria-label="Чаап каар">×</button>
+      <h2>Канчаар ойнаарыл</h2>
+      <ol>
+        <li>Бодунарнын ойнаар оочурунарда, дорт кажыкты октанар. Душкен аът бурузу-ле бир базымны бээр.</li>
+        <li>Бир эвес аът, хой, өшкү, инек душкен болза "Дөрт берге" болур. Бо көште аът дөрт базым кылыр.</li>
+        <li>Бир дугаар төнчузунге дээр четкен аъттын ээзи тиилээр.</li>
+      </ol>
+      <button class="action" type="submit">Белен <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog id="bone-dialog">
+    <form method="dialog">
+      <button class="close" type="submit" aria-label="Чаап каар">×</button>
+      <h2 id="sides-title">Кажыктың талалары</h2>
+      <div id="bone-view" class="bone-view" role="img" aria-label="Кажыктын хевири"></div>
+      <div class="bone-sides" role="group" aria-labelledby="sides-title">
+        <button type="button" aria-pressed="true" data-face="0">Аът</button>
+        <button type="button" aria-pressed="false" data-face="1">хой</button>
+        <button type="button" aria-pressed="false" data-face="2">өшкү</button>
+        <button type="button" aria-pressed="false" data-face="3">инек</button>
+      </div>
+      <p class="bone-note">Кажыкты коор аайы-биле шимчедип алыңар. <a href="https://github.com/manonvuillien/Astragalus-Sheep-GMM-3D" target="_blank" rel="noopener noreferrer">Кажыктын хевириниң үндезини ↗</a></p>
+    </form>
+  </dialog>
+
+  <dialog id="finish">
+    <div class="finish-content">
+      <h2 id="winner"></h2>
+      <img class="handoff" src="handoff.webp" alt="">
+      <p class="finish-quote">«Ам канчаар ойнаарын билир сен. Ам-даа ойнаар бис бе?»</p>
+      <div class="finish-actions">
+        <button class="quiet" id="finish-menu" type="button">менюже</button>
+        <button class="action" id="replay" type="button">Ам бир ойнаашкын <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </dialog>
+  <noscript>Ойнаарга JavaScript херек.</noscript>
+</body>
+</html>

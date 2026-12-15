@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201b23">
+  <title>Две игры о Туве</title>
+  <meta name="description" content="Сыграйте в два прототипа на тувинском языке — «Кажык» и «Сөстү тып».">
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #fff4e5; background: #211b24; }
+    body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 70% 0%, #593b52, #211b24 68%); }
+    main { width: min(1050px,100%); margin: auto; padding: clamp(24px,6vw,72px); }
+    h1,h2 { font-family: Georgia,serif; font-weight: normal; line-height: 1.12; }
+    h1 { font-size: clamp(2.35rem,6.8vw,5.1rem); letter-spacing: -.038em; margin: 0 0 23px; }
+    h2 { font-size: clamp(1.6rem,4vw,2.4rem); margin: 0; }
+    .games { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(13px,3vw,26px); }
+    .game { display: grid; grid-template-rows: auto 1fr; color: inherit; background: #322733; text-decoration: none; border: 1px solid #e6bed348; border-radius: 14px; overflow: hidden; }
+    .game:hover { border-color: #e6bed3be; }
+    .game:focus-visible { outline: 2px solid #efcc96; outline-offset: 4px; }
+    .game img { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; background: #433346; }
+    .game:nth-child(2) img { object-position: 50% 30%; }
+    .copy { padding: clamp(12px,3vw,23px); }
+    .copy p { color: #e0ccda; margin: 8px 0 15px; }
+    .open { font-weight: 650; color: #f5d399; }
+    .download { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 14px; margin-top: 21px; color: inherit; background: #e6bed319; border: 1px solid #e6bed348; border-radius: 8px; text-decoration: none; }
+    .download:hover { background: #e6bed334; }
+    .download:focus-visible { outline: 2px solid #efcc96; outline-offset: 4px; }
+    @media (max-width: 630px) { .games { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Две игры о Туве</h1>
+    <div class="games">
+      <a class="game" href="kazhyk/">
+        <img src="kazhyk/menu-board.webp" alt="">
+        <div class="copy">
+          <h2 lang="tyv">Кажык</h2>
+          <p>Традиционная игра с физикой бросков и конными скачками на ковре.</p>
+          <span class="open">Открыть игру</span>
+        </div>
+      </a>
+      <a class="game" href="sostu-typ/">
+        <img src="sostu-typ/assets/home-portrait.webp" alt="">
+        <div class="copy">
+          <h2 lang="tyv">Сөстү тып</h2>
+          <p>Иллюстрированная головоломка из десяти уровней на тувинском языке.</p>
+          <span class="open">Открыть игру</span>
+        </div>
+      </a>
+    </div>
+    <a class="download" href="Tuva-games.zip" download>Скачать обе игры · ZIP, 9 МБ</a>
+  </main>
+</body>
+</html>
