@@ -40,15 +40,14 @@ img { display: block; max-width: 100%; }
 .top-left, .top-right, .balance { display: inline-flex; align-items: center; gap: 10px; }
 .top-left { min-width: 0; }
 .top-right { justify-content: end; gap: 7px; }
-.top-button, .icon, .back, .action, .ghost, .hint-button {
+.top-button, .icon, .action, .ghost, .hint-button {
   border: 1px solid var(--line);
   background: #f9dbff0a;
   border-radius: 9px;
   min-height: 43px;
   padding: 8px 14px;
 }
-.top-button:hover, .icon:hover, .back:hover, .ghost:hover, .hint-button:not(:disabled):hover { background: #ddb7f026; }
-.back { display: flex; align-items: center; gap: 8px; padding-inline: 10px; font-size: .88rem; }
+.top-button:hover, .icon:hover, .ghost:hover, .hint-button:not(:disabled):hover { background: #ddb7f026; }
 .icon { display: grid; place-items: center; padding: 0; width: 43px; flex: 0 0 43px; font-family: system-ui, sans-serif; font-size: 1.15rem; }
 .gear {
   width: 18px; height: 18px; background: var(--purple-light);

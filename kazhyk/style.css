@@ -20,6 +20,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffd7
 nav{display:flex;align-items:center;gap:8px}
 .quiet,.secondary{padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:#171d1791;font-size:13px;font-weight:650;white-space:nowrap}
 .quiet:hover,.secondary:hover{background:#393a2d}
+.settings-icon{display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:18px;line-height:1}
 .intro{padding:28px 0 23px}
 .eyebrow{margin:0;color:var(--gold);font-weight:750;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
 .eyebrow{display:flex;align-items:center;gap:9px}

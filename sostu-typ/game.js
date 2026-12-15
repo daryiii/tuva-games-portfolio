@@ -18,7 +18,7 @@ const translations = {
   rules: 'Канчаар ойнаарыл', settings: 'Таарыштырылгалар', sound: 'Оюннуң уну',
   on: 'Кыпсыпкаан', off: 'Өжүрүпкаан', menu: 'Менюда', close: 'Хаар',
   instruction: 'Чуруктарны сайгарып көргеш, үжүктерден сөстү чыып ал.',
-  returnLetter: 'Ону чыындыже эгидер дээш, харыыда үжүктү базывыт.',
+  returnLetter: 'Үжүктү чыындыже эгидерде, харыыда үжүктү базывыт.',
   hints: 'Айтыышкыннар', coin: 'Чоос', reveal: 'Үжүктү ажыдар',
   revealInstruction: 'Үжүктү ажыдар дээн көзенекти шилип ал.',
   remove: 'Ийи артык үжүктү ап кааптар', noCoins: 'Чоос чедишпес.',
@@ -263,7 +263,7 @@ const button = (label, action, className = 'action', tail = '') =>
 function header() {
   const left = view === 'home'
     ? button(translations.rules, 'rules', 'top-button')
-    : button(translations.menu, 'home', 'back', '←');
+    : `<button class="icon" type="button" data-action="home" aria-label="${translations.menu}"><span aria-hidden="true">←</span></button>`;
   topBar.innerHTML = `
     <div class="top-left">${left}</div>
     <div class="top-right">
