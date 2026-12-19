@@ -3,7 +3,7 @@
 const words = [
   {answer: 'Баглааш', files: ['post-steppe', 'post-carving']},
   {answer: 'Довурзак', files: ['cap-braid', 'cap-portrait']},
-  {answer: 'Аптараа', files: ['chest-carved', 'chest-painted']},
+  {answer: 'Аптара', files: ['chest-carved', 'chest-painted']},
   {answer: 'Салчак Тока', files: ['toka-portrait', 'toka-cover']},
   {answer: 'Ийме', files: ['iime-dunes', 'iime-pass']},
   {answer: 'Хараача', files: ['yurt-roof']},
